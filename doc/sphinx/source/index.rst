@@ -12,6 +12,8 @@ documentation for details.
 
 Ceci est ma super doc pour les cours d'informatique industrielle.
 
+Cette ligne a été ajoutée par Le M.
+
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
