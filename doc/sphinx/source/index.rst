@@ -6,6 +6,8 @@
 MBL_info_indus_tutorial documentation
 =====================================
 
+Ceci est une ligne écrite par Clément.
+
 Add your content using ``reStructuredText`` syntax. See the
 `reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
 documentation for details.
