@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<robot name="five_bar">
+  <material name="gris"><color rgba="0.6 0.6 0.65 1"/></material>
+  <material name="bleu"><color rgba="0.2 0.4 0.8 1"/></material>
+  <material name="rouge"><color rgba="0.8 0.3 0.2 1"/></material>
+
+  <!-- repère : origine au milieu des moteurs, x = u (droite), y = v (avant), z = haut -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 -0.01"/>
+      <geometry><box size="0.20 0.06 0.01"/></geometry>
+      <material name="gris"/>
+    </visual>
+  </link>
+
+  <link name="arm_left_1">
+    <visual>
+      <origin xyz="0.04 0 0"/>
+      <geometry><box size="0.08 0.012 0.006"/></geometry>
+      <material name="bleu"/>
+    </visual>
+  </link>
+  <link name="arm_left_2">
+    <visual>
+      <origin xyz="0.0785 0 0"/>
+      <geometry><box size="0.157 0.012 0.006"/></geometry>
+      <material name="rouge"/>
+    </visual>
+  </link>
+  <link name="arm_right_1">
+    <visual>
+      <origin xyz="0.0395 0 0"/>
+      <geometry><box size="0.079 0.012 0.006"/></geometry>
+      <material name="bleu"/>
+    </visual>
+  </link>
+  <link name="arm_right_2">
+    <visual>
+      <origin xyz="0.0735 0 0"/>
+      <geometry><box size="0.147 0.012 0.006"/></geometry>
+      <material name="rouge"/>
+    </visual>
+  </link>
+
+  <joint name="motor_left" type="revolute">
+    <parent link="base_link"/>
+    <child link="arm_left_1"/>
+    <origin xyz="-0.069 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="1" velocity="1"/>
+  </joint>
+  <joint name="elbow_left" type="revolute">
+    <parent link="arm_left_1"/>
+    <child link="arm_left_2"/>
+    <origin xyz="0.080 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="1" velocity="1"/>
+  </joint>
+  <joint name="motor_right" type="revolute">
+    <parent link="base_link"/>
+    <child link="arm_right_1"/>
+    <origin xyz="0.069 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="1" velocity="1"/>
+  </joint>
+  <joint name="elbow_right" type="revolute">
+    <parent link="arm_right_1"/>
+    <child link="arm_right_2"/>
+    <origin xyz="0.079 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="1" velocity="1"/>
+  </joint>
+</robot>
